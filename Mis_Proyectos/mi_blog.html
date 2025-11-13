@@ -6,13 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mi Blog Xeneize</title>
     <link rel="stylesheet" href="/Mis_Proyectos/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
 </head>
 
-<body>
+<body class="no-scroll">
 
+    <!-- ---------------------------------[ Barra de Navegación ]--------------------------------- -->
     <header class="navbar">
-        <div class="logo">
+        <div class="logo"> <!-- el json es un animado que va en la barra de arriba -->
+            <lottie-player src="/Mis_Proyectos/assets/BOCA_data_no_bg.json"
+                            background="transparent" 
+                            speed="1" 
+                            style="width: 80px; height: 80px;" loop autoplay></lottie-player>
             <a href="mi_blog.html" class="logo-link">MI BLOG <span>XENEIZE</span></a>
         </div>
         <nav class="nav-links">
@@ -27,11 +34,14 @@
         </nav>
     </header>
 
+    <!-- ---------------------------------[ Sección Principal (Hero) ]--------------------------------- -->
     <main class="hero">
         <div class="hero-content">
+            <div class="hero-text-content">
+                <h1 class="hero-subtitle">VIVÍ LA PASIÓN <span>XENEIZE</span></h1>
+                <a href="noticias.html" class="cta-button">Explorar Noticias</a>
+            </div>
             <img src="/Mis_Proyectos/assets/img/Escudo_Boca.png" alt="Escudo de Boca Juniors" class="hero-shield-main">
-            <p class="hero-subtitle">Conoce las novedades y noticias del Mundo Boca</p>
-            <a href="noticias.html" class="cta-button">¡Entrá ya!</a>
         </div>
     </main>
 

@@ -6,13 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Noticias - Mi Blog Xeneize</title>
     <link rel="stylesheet" href="/Mis_Proyectos/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
 </head>
 
-<body>
+<body class="light-theme">
 
+    <!-- ---------------------------------[ Barra de Navegación ]--------------------------------- -->
     <header class="navbar">
         <div class="logo">
+            <lottie-player src="/Mis_Proyectos/assets/BOCA_data_no_bg.json" 
+                           background="transparent" 
+                           speed="1" 
+                           style="width: 80px; height: 80px;" loop autoplay></lottie-player>
             <a href="mi_blog.html" class="logo-link">MI BLOG <span>XENEIZE</span></a>
         </div>
         <nav class="nav-links">
@@ -23,15 +30,16 @@
                 <a href="#"><i class="fa-brands fa-youtube"></i></a>
             </div>
             <a href="noticias.html" class="nav-item">Noticias</a>
-            <a href="sobre_mi.html" class="nav-item">Sobre mí</a>
+            <a href="sobre_mi.html" class="nav-item nav-item-special">Sobre mí</a>
         </nav>
     </header>
 
+    <!-- ---------------------------------[ Sección Principal de Noticias ]--------------------------------- -->
     <main class="news-main">
         <h1 class="news-title">Últimas Noticias</h1>
 
         <div class="news-grid-container">
-            <!-- Noticia 1 -->
+            <!-- ---------------------------------[ Noticia 1 ]--------------------------------- -->
             <article class="news-card">
                 <img src="/Mis_Proyectos/assets/img/Chango.jpg" alt="Jugadores de Boca festejando">
                 <div class="news-card-content">
@@ -42,7 +50,7 @@
                 </div>
             </article>
 
-            <!-- Noticia 2 -->
+            <!-- ---------------------------------[ Noticia 2 ]--------------------------------- -->
             <article class="news-card">
                 <img src="/Mis_Proyectos/assets/img/Dybala.png" alt="Paulo Dybala">
                 <div class="news-card-content">
@@ -53,7 +61,7 @@
                 </div>
             </article>
 
-            <!-- Noticia 3 -->
+            <!-- ---------------------------------[ Noticia 3 ]--------------------------------- -->
             <article class="news-card">
                 <img src="/Mis_Proyectos/assets/img/Bombonera.jpg" alt="La Bombonera">
                 <div class="news-card-content">
@@ -64,7 +72,7 @@
                 </div>
             </article>
 
-            <!-- Puedes agregar más noticias aquí -->
+            <!-- ---------------------------------[ Puedes agregar más noticias aquí ]--------------------------------- -->
 
         </div>
     </main>

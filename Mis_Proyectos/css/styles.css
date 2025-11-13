@@ -1,16 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:wght@400;700&display=swap');
-
-/* --- Variables de Color (Azul y Oro) --- */
+/* ---------------------------------[ Variables y Reseteo General ]--------------------------------- */
 :root {
-    --boca-blue: #004B8D;
     /* Azul oficial */
-    --boca-yellow: #FBC02D;
+    --boca-blue: #004B8D;
     /* Amarillo (Oro) oficial */
+    --boca-yellow: #FBC02D;
     --white: #FFFFFF;
     --dark-text: #222;
 }
 
-/* --- Reseteo Básico y Fuente Global --- */
+html {
+    scroll-behavior: smooth;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -18,12 +19,24 @@
 }
 
 body {
-    font-family: 'Lato', sans-serif; /* Nueva fuente base, más moderna */
+    font-family: 'Poppins', sans-serif; /* Fuente moderna y legible */
     line-height: 1.6;
+    background-color: #1a1a1a; /* Fondo oscuro general */
+}
+
+/* Estilo para páginas con fondo claro, como Noticias */
+body.light-theme {
     background-color: #f4f4f4;
 }
 
-/* --- 1. Barra de Navegación (Header) --- */
+/* Corrección para evitar el scroll en la página principal */
+body.no-scroll {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------------------------------[ 1. Barra de Navegación (Header) ]--------------------------------- */
 .navbar {
     background-color: var(--boca-blue);
     color: var(--white);
@@ -31,15 +44,19 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 4px solid var(--boca-yellow);
-    /* Detalle de color */
+    border-bottom: 5px solid var(--boca-yellow);
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 
 .logo {
     font-size: 1.8rem;
-    font-family: 'Bebas Neue', sans-serif; /* Nueva fuente de títulos */
+    font-family: 'Bebas Neue', sans-serif; /* Fuente original del logo */
     letter-spacing: 2px;
     font-size: 2.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; /* Espacio entre la animación y el texto */
 }
 
 .logo-link {
@@ -78,7 +95,7 @@ body {
 .nav-item {
     color: var(--white);
     text-decoration: none;
-    font-family: 'Bebas Neue', sans-serif; /* Coherencia con los títulos */
+    font-family: 'Bebas Neue', sans-serif; /* Fuente original de navegación */
     font-size: 1.3rem;
     letter-spacing: 1px;
     padding-bottom: 3px;
@@ -99,99 +116,114 @@ body {
 /* Hover específico para el botón especial para que no se ponga "full amarillo" */
 .nav-item-special:hover {
     color: var(--white); /* Cambia el color del texto a blanco */
-    filter: brightness(90%); /* Oscurece un poco el fondo amarillo */
+    background-color: #e0ac29; /* Un amarillo ligeramente más oscuro para feedback */
 }
 
-
-/* --- 2. Sección Principal (Hero) --- */
+/* ---------------------------------[ 2. Sección Principal (Hero) ]--------------------------------- */
 .hero {
-    height: 90vh;
-    /* Ocupa casi toda la pantalla */
-
-    /* Imagen de fondo de La Bombonera */
-    background-image: url('/Mis_Proyectos/assets/img/Bombonera.jpg');
-    background-size: cover;
-    background-position: center;
+    /* Diseño con fondo azul y una franja diagonal */
+    background-color: var(--boca-blue);
+    min-height: calc(100vh - 101px); /* Evita el scroll en la página principal */
+    position: relative;
+    overflow: hidden; /* Para que la franja no se desborde */
 
     /* Centrar contenido */
     display: flex;
     justify-content: center;
     align-items: center;
-    text-align: center;
-
-    position: relative;
-    /* Necesario para el overlay */
+    padding: 2rem;
 }
 
-/* Overlay oscuro para que el texto resalte sobre la foto */
+
+/* Franja diagonal decorativa */
 .hero::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
+    top: -20%;
+    left: 40%;
     width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
+    height: 140%;
+    background-color: #003f7a; /* Un azul ligeramente más claro */
+    transform: rotate(25deg);
     z-index: 1;
 }
 
 .hero-content {
     position: relative;
-    /* Para que esté sobre el overlay */
     z-index: 2;
-    color: var(--white);
-    max-width: 650px;
-    padding: 0 1rem;    
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
+    gap: 2rem;
+    max-width: 1200px;
+    width: 100%;
 }
 
 .hero-shield-main {
-    width: 280px; /* Un tamaño grande y protagonista */
-    margin-bottom: 1.5rem; /* Espacio hacia el subtítulo */
-    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.6));
+    width: 100%;
+    max-width: 450px;
+    justify-self: center;
+    filter: drop-shadow(10px 10px 30px rgba(0, 0, 0, 0.4));
+    transition: transform 0.4s ease;
+}
+
+.hero-shield-main:hover {
+    transform: scale(1.03) rotate(-2deg);
+}
+
+.hero-text-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
 .hero-subtitle {
-    color: var(--white);
+    font-family: 'Archivo Black', sans-serif; /* Fuente bold y moderna */
+    font-size: clamp(3rem, 8vw, 5.5rem); /* Tamaño grande y responsive */
+    line-height: 1.1;
+    color: var(--white); /* Cambiado a blanco para contraste */
+    margin: 0;
+    text-transform: uppercase;
+    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3);
+}
 
-    font-size: 1.5rem; /* Tamaño ideal para un subtítulo */
-    letter-spacing: 1px; /* Un poco de aire entre letras */
-    font-weight: 400;
-    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+/* Estilo para la palabra "XENEIZE" */
+.hero-subtitle span {
+    color: var(--boca-yellow); /* Color oro */
+    display: block; /* Para que se ponga en una nueva línea */
 }
 
 /* Botón "Entrá ya!" */
 .cta-button {
-    display: inline-block;
-    margin-top: 2rem; /* Añadimos margen superior para separarlo del título */
-    background-color: var(--boca-yellow);
-    color: var(--dark-text);
-    /* Texto oscuro para contrastar con amarillo */
-    padding: 0.8rem 2.2rem;
-    border-radius: 5px;
+    margin-top: 2.5rem;
+    background-color: transparent;
+    color: var(--white);
+    border: 3px solid var(--boca-yellow);
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
     text-decoration: none;
-    font-size: 1.1rem;
-    font-weight: 700;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
     transition: all 0.3s ease;
 }
 
 .cta-button:hover {
-    background-color: var(--white);
+    background-color: var(--boca-yellow);
     color: var(--boca-blue);
-    transform: scale(1.05);
-    /* Efecto al pasar el mouse */
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
 }
 
-/* --- 3. Página "Sobre Mí" --- */
+/* ---------------------------------[ 3. Página "Sobre Mí" ]--------------------------------- */
 .about-main {
     padding: 4rem 2rem;
     max-width: 900px;
-    margin: 40px auto;
-    background-color: var(--white);
+    margin: 80px auto; /* Más margen para que se vea mejor */
+    background-color: #003f7a; /* Azul oscuro, a juego con la franja */
     border-radius: 8px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 2px solid var(--boca-yellow);
 }
 
 .about-content {
@@ -208,20 +240,20 @@ body {
 .about-image img {
     width: 100%;
     border-radius: 50%;
-    border: 5px solid var(--boca-blue);
-    box-shadow: 0 0 20px rgba(0, 75, 141, 0.4);
+    border: 5px solid var(--boca-yellow);
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5));
 }
 
 .about-text {
     flex: 2;
-    color: var(--dark-text);
+    color: var(--white); /* Texto blanco para contraste */
 }
 
 .about-text h2 {
     font-size: 2.5rem;
-    font-family: 'Bebas Neue', sans-serif; /* Coherencia con los títulos */
-    letter-spacing: 2px;
-    color: var(--boca-blue);
+    font-family: 'Archivo Black', sans-serif; /* Nueva fuente de impacto */
+    text-transform: uppercase;
+    color: var(--white);
     margin-bottom: 1.5rem;
     border-bottom: 3px solid var(--boca-yellow);
     padding-bottom: 0.5rem;
@@ -233,34 +265,129 @@ body {
     margin-bottom: 1rem;
 }
 
-/* --- 4. Fondo para la página "Sobre Mí" --- */
+/* ---------------------------------[ 4. Fondo para la página "Sobre Mí" ]--------------------------------- */
 .body-about {
-    position: relative; /* Necesario para el overlay */
-    background-image: url('/Mis_Proyectos/assets/img/Campeones.jpg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed; /* La imagen de fondo no se mueve con el scroll */
+    background-color: var(--boca-blue);
+    position: relative;
+    overflow-x: hidden; /* Evita el scroll horizontal por la franja */
 }
 
-/* Se crea una capa de color semitransparente sobre la imagen de fondo */
+/* Franja diagonal decorativa, igual que en el hero */
 .body-about::before {
     content: '';
-    position: fixed; /* O fixed si el fondo es fixed */
+    position: absolute;
     top: 0;
-    left: 0;
+    left: -15%;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 40, 85, 0.5); /* Azul oscuro semitransparente */
-    z-index: -1; /* Se envía detrás del contenido */
+    background-color: #003f7a; /* Un azul ligeramente más claro */
+    transform: skewX(-20deg);
+    z-index: -1;
 }
 
-
-.body-about .about-main {
-    /* Se añade un filtro de transparencia al contenedor principal para que el texto sea legible */
-    background-color: rgba(255, 255, 255, 0.95);
+/* ---------------------------------[ 5. Página de Noticias ]--------------------------------- */
+.news-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
 }
 
-/* --- 5. Página de Noticias --- */
+.news-title {
+    text-align: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    letter-spacing: 2px;
+    color: var(--boca-blue);
+    margin-bottom: 3rem;
+    border-bottom: 4px solid var(--boca-yellow);
+    display: inline-block;
+    padding-bottom: 0.5rem;
+    /* Centrar el título con borde */
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.news-grid-container {
+    display: grid;
+    /* Grid responsive */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.news-card {
+    background-color: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    /* Para que la imagen no se salga de los bordes redondeados */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.news-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+}
+
+.news-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    /* Para que la imagen se ajuste bien */
+}
+
+.news-card-content {
+    padding: 1.5rem;
+    flex-grow: 1; /* Permite que el contenido crezca y empuje el botón hacia abajo */
+    display: flex;
+    flex-direction: column;
+}
+
+.news-card-category {
+    display: inline-block;
+    background-color: var(--boca-yellow);
+    color: var(--boca-blue);
+    padding: 0.2rem 0.6rem;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    align-self: flex-start; /* Para que no ocupe todo el ancho */
+}
+
+.news-card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--boca-blue);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+}
+
+.news-card-text {
+    color: var(--dark-text);
+    margin-bottom: 1.5rem;
+    flex-grow: 1; /* Empuja el botón hacia abajo */
+}
+
+.news-card-button {
+    display: inline-block;
+    background-color: var(--boca-blue);
+    color: var(--white);
+    padding: 0.6rem 1.2rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: background-color 0.3s ease;
+    align-self: flex-start; /* Para que no ocupe todo el ancho */
+}
+
+.news-card-button:hover {
+    background-color: #003366; /* Un azul un poco más oscuro */
+}
+
+/* ---------------------------------[ 5. Página de Noticias ]--------------------------------- */
 .news-main {
     max-width: 1200px;
     margin: 0 auto;
